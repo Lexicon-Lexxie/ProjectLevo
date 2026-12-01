@@ -12,11 +12,15 @@ namespace Levo.Player
     public class PlayerInputReader : MonoBehaviour, IPlayerInput, IKeyBindings
     {
         InputAction moveAction, lookAction, jumpAction, grabAction, primaryAction, cancelAction,
-                    quickSaveAction, quickLoadAction, settingsAction;
+                    quickSaveAction, quickLoadAction, settingsAction, throwAction, lookKeysAction;
         Dictionary<string, InputAction> rebindable;
 
         public Vector2 Move => moveAction.ReadValue<Vector2>();
-        public Vector2 Look => lookAction.ReadValue<Vector2>();
+        [SerializeField] float keyLookPixelsPerSecond = 500f;   // arrow-key look speed, as if the mouse moved this fast
+
+        /// <summary>Mouse movement plus the arrow keys, so the game can be played without a mouse.</summary>
+        public Vector2 Look =>
+            lookAction.ReadValue<Vector2>() + lookKeysAction.ReadValue<Vector2>() * (keyLookPixelsPerSecond * Time.deltaTime);
         public bool JumpPressed => jumpAction.WasPressedThisFrame();
         public bool JumpHeld => jumpAction.IsPressed();
         public bool GrabPressed => grabAction.WasPressedThisFrame();
@@ -24,7 +28,27 @@ namespace Levo.Player
         public bool CancelPressed => cancelAction.WasPressedThisFrame();
         public bool QuickSavePressed => quickSaveAction.WasPressedThisFrame();
         public bool QuickLoadPressed => quickLoadAction.WasPressedThisFrame();
+        public bool ThrowPressed => throwAction.WasPressedThisFrame();
         public bool SettingsPressed => settingsAction.WasPressedThisFrame();
+
+        /// <summary>True if the named action (Move, Look, Jump, Grab, Throw) has at least one keyboard binding.</summary>
+        public bool HasKeyboardBinding(string actionName)
+        {
+            InputAction action;
+            switch (actionName)
+            {
+                case "Move": action = moveAction; break;
+                case "Look": action = lookKeysAction; break;
+                case "Jump": action = jumpAction; break;
+                case "Grab": action = grabAction; break;
+                case "Throw": action = throwAction; break;
+                default: return false;
+            }
+            if (action == null) return false;
+            foreach (var binding in action.bindings)
+                if (binding.effectivePath != null && binding.effectivePath.StartsWith("<Keyboard>/")) return true;
+            return false;
+        }
 
         // ---- IKeyBindings: the only place a key can be changed at runtime ----
         public string GetBinding(string action) =>
@@ -61,6 +85,14 @@ namespace Levo.Player
             quickSaveAction = new InputAction("QuickSave", InputActionType.Button, "<Keyboard>/f5");
             quickLoadAction = new InputAction("QuickLoad", InputActionType.Button, "<Keyboard>/f9");
             settingsAction = new InputAction("Settings", InputActionType.Button, "<Keyboard>/tab");
+            throwAction = new InputAction("Throw", InputActionType.Button, "<Keyboard>/q");
+
+            lookKeysAction = new InputAction("LookKeys", InputActionType.Value);
+            lookKeysAction.AddCompositeBinding("2DVector")
+                .With("Up", "<Keyboard>/upArrow")
+                .With("Down", "<Keyboard>/downArrow")
+                .With("Left", "<Keyboard>/leftArrow")
+                .With("Right", "<Keyboard>/rightArrow");
 
             rebindable = new Dictionary<string, InputAction>
             {
@@ -76,6 +108,7 @@ namespace Levo.Player
             moveAction.Enable(); lookAction.Enable(); jumpAction.Enable();
             grabAction.Enable(); primaryAction.Enable(); cancelAction.Enable();
             quickSaveAction.Enable(); quickLoadAction.Enable(); settingsAction.Enable();
+            throwAction.Enable(); lookKeysAction.Enable();
         }
 
         void OnDisable()
@@ -83,6 +116,7 @@ namespace Levo.Player
             moveAction.Disable(); lookAction.Disable(); jumpAction.Disable();
             grabAction.Disable(); primaryAction.Disable(); cancelAction.Disable();
             quickSaveAction.Disable(); quickLoadAction.Disable(); settingsAction.Disable();
+            throwAction.Disable(); lookKeysAction.Disable();
         }
 
         void OnDestroy()
@@ -90,6 +124,7 @@ namespace Levo.Player
             moveAction?.Dispose(); lookAction?.Dispose(); jumpAction?.Dispose();
             grabAction?.Dispose(); primaryAction?.Dispose(); cancelAction?.Dispose();
             quickSaveAction?.Dispose(); quickLoadAction?.Dispose(); settingsAction?.Dispose();
+            throwAction?.Dispose(); lookKeysAction?.Dispose();
         }
     }
 }

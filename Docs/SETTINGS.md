@@ -6,9 +6,9 @@ Mouse sensitivity, volume and four keys can be changed in a settings panel (**Ta
 |---|---|---|
 | Mouse sensitivity | 0.01 to 1 | 0.10 |
 | Volume | 0 to 1 (0% to 100%) | 1 |
-| Jump / Grab / QuickSave / QuickLoad keys | one of the allowed keys (a-z except W A S D, 0-9, Space, Left Shift, Left Ctrl, F1-F12), no two actions on the same key | Space / E / F5 / F9 |
+| Jump / Grab / QuickSave / QuickLoad keys | one of the allowed keys (a-z except W A S D Q, 0-9, Space, Left Shift, Left Ctrl, F1-F12), no two actions on the same key | Space / E / F5 / F9 |
 
-W A S D (movement), Esc and Tab are fixed and cannot be assigned, so an action can never be moved onto a key that already means something else.
+W A S D (movement), Q (throw), the arrow keys (look), Esc and Tab are fixed and cannot be assigned, so an action can never be moved onto a key that already means something else.
 
 ## File
 `levo_settings.json` in Unity's per-user data folder (Edit > Preferences does not show it; in the Console, the line "Settings saved." and `SettingsManager.SettingsPath` give the location; on Windows it is `%userprofile%\AppData\LocalLow\<Company>\<Project>\`). It is separate from `levo_save.json`, so resetting progress never resets settings.
@@ -47,7 +47,7 @@ On start the game reads the file. If it is missing, empty, not JSON, truncated, 
 2. Press Play, press **Tab**.
 
 ## Tests
-- EditMode: `SettingsRulesTests` (28 cases incl. 8 reserved/malformed keys), `SettingsSerializerTests` (11).
+- EditMode: `SettingsRulesTests` (30 cases incl. 8 reserved/malformed keys), `SettingsSerializerTests` (11).
 - PlayMode: `SettingsManagerTests` (11), including a simulated close-and-reopen and a garbage file.
 Run: Window > General > Test Runner > Run All. Expect all earlier tests to still pass.
 

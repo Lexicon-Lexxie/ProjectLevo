@@ -19,23 +19,26 @@ namespace Levo.Tests
         public bool QuickLoadPressed { get; set; }
         public bool SettingsPressed { get; set; }
 
-        bool grabArmed, primaryArmed, cancelArmed;
-        bool grabRead, primaryRead, cancelRead;
+        bool grabArmed, primaryArmed, cancelArmed, throwArmed;
+        bool grabRead, primaryRead, cancelRead, throwRead;
 
         public bool GrabPressed { get { grabRead = true; return grabArmed; } }
         public bool PrimaryPressed { get { primaryRead = true; return primaryArmed; } }
         public bool CancelPressed { get { cancelRead = true; return cancelArmed; } }
+        public bool ThrowPressed { get { throwRead = true; return throwArmed; } }
 
         public void PressGrab() { grabArmed = true; grabRead = false; }
         public void PressPrimary() { primaryArmed = true; primaryRead = false; }
         public void PressCancel() { cancelArmed = true; cancelRead = false; }
+        public void PressThrow() { throwArmed = true; throwRead = false; }
 
         void LateUpdate()
         {
             if (grabRead) grabArmed = false;
             if (primaryRead) primaryArmed = false;
             if (cancelRead) cancelArmed = false;
-            grabRead = primaryRead = cancelRead = false;
+            if (throwRead) throwArmed = false;
+            grabRead = primaryRead = cancelRead = throwRead = false;
         }
     }
 }

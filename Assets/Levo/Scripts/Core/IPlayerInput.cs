@@ -16,6 +16,7 @@ namespace Levo.Core
         bool CancelPressed { get; }           // Esc: release the cursor
         bool QuickSavePressed { get; }        // F5
         bool QuickLoadPressed { get; }        // F9
+        bool ThrowPressed { get; }            // Q: throw (keyboard alternative to left click)
         bool SettingsPressed { get; }         // Tab: open / close the settings panel
     }
 }

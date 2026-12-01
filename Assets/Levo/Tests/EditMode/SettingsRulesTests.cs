@@ -111,6 +111,8 @@ namespace Levo.Tests
         [TestCase("<Keyboard>/a")]
         [TestCase("<Keyboard>/escape")]
         [TestCase("<Keyboard>/tab")]
+        [TestCase("<Keyboard>/q")]
+        [TestCase("<Keyboard>/upArrow")]
         [TestCase("<Mouse>/leftButton")]
         [TestCase("space")]
         [TestCase("")]
@@ -167,7 +169,7 @@ namespace Levo.Tests
         {
             var seen = new HashSet<string>();
             foreach (string p in SettingsRules.AllowedPaths) Assert.IsTrue(seen.Add(p), "duplicate " + p);
-            foreach (string k in new[] { "w", "a", "s", "d" })
+            foreach (string k in new[] { "w", "a", "s", "d", "q" })
                 CollectionAssert.DoesNotContain(SettingsRules.AllowedPaths, "<Keyboard>/" + k);
         }
 

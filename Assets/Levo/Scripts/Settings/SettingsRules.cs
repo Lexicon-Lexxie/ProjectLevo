@@ -15,7 +15,7 @@ namespace Levo.Settings
         public const float MinVolume = 0f, MaxVolume = 1f, DefaultVolume = 1f;
 
         /// <summary>
-        /// Keys a player may assign. W A S D (movement), Esc and Tab (fixed keys) are left out on purpose,
+        /// Keys a player may assign. W A S D (movement), Q (throw), Esc and Tab (fixed keys) are left out on purpose,
         /// so an action can never be moved onto a key that already means something else.
         /// </summary>
         public static readonly string[] AllowedPaths = BuildAllowed();
@@ -23,7 +23,7 @@ namespace Levo.Settings
         static string[] BuildAllowed()
         {
             var list = new List<string>();
-            foreach (char c in "bcefghijklmnopqrtuvxyz") list.Add("<Keyboard>/" + c);   // a-z without a, d, s, w
+            foreach (char c in "bcefghijklmnoprtuvxyz") list.Add("<Keyboard>/" + c);   // a-z without a, d, q, s, w
             for (int i = 0; i <= 9; i++) list.Add("<Keyboard>/" + i);
             list.Add("<Keyboard>/space");
             list.Add("<Keyboard>/leftShift");

@@ -5,7 +5,7 @@ using Levo.Core;
 namespace Levo.Interaction
 {
     /// <summary>
-    /// Pick up / drop (GrabPressed) and throw (PrimaryPressed) the prop you are looking at.
+    /// Pick up / drop (GrabPressed) and throw (PrimaryPressed or ThrowPressed) the prop you are looking at.
     /// Knows nothing about the Player module: it only uses IPlayerInput and the camera.
     /// Held props are driven by velocity so they still collide with the world.
     /// </summary>
@@ -27,6 +27,7 @@ namespace Levo.Interaction
         bool isHolding;
 
         public bool IsHolding => isHolding;
+        public float Reach => reach;
         public event Action<Rigidbody> Grabbed;
         public event Action<Rigidbody> Released;
 
@@ -49,7 +50,7 @@ namespace Levo.Interaction
             {
                 if (isHolding) Release(); else TryGrab();
             }
-            else if (isHolding && input.PrimaryPressed)
+            else if (isHolding && (input.PrimaryPressed || input.ThrowPressed))
             {
                 Throw();
             }
