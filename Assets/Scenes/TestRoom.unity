@@ -217,6 +217,7 @@ GameObject:
   - component: {fileID: 450753640}
   - component: {fileID: 450753639}
   - component: {fileID: 450753638}
+  - component: {fileID: 450753642}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -437,6 +438,20 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1411710862}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &450753642
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 450753637}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 91d3b70fff1ec9043899dc9735bb8cf8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Levo.Runtime::Levo.Player.CameraFieldOfView
+  targetCamera: {fileID: 450753640}
+  fieldOfView: 80
 --- !u!1 &496255436
 GameObject:
   m_ObjectHideFlags: 0
