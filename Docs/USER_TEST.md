@@ -27,12 +27,12 @@ Most important problem: nothing on screen told the player the controls.
 - Also changed earlier, from a separate earlier test (Tester 1, 3/5 readability, "terrible field of view"): the camera field of view is set by `CameraFieldOfView` and HDRP's Physical Camera mode is switched off (`Docs/FOV_CHANGE.md`).
 - Why: it answers the Round 1 problem directly, since the player cannot guess controls that are never shown.
 - Files: `Assets/Levo/Scripts/Accessibility/HudText.cs`, `AccessibilityHud.cs`.
-- Commit: https://github.com/Lexicon-Lexxie/ProjectLevo/commit/86d2fc67f9945096bd86acb3935219ac599d5590
+- Commit: https://github.com/Lexicon-Lexxie/ProjectLevo/commit/a5d5abc8a09988ad43953d19ba16713ef9a6ce52
 
 ## Round 2 (after the change): Leah
 - Tester: Leah, Gamer
 - Date: 2026-12-01
-- Build tested: https://github.com/Lexicon-Lexxie/ProjectLevo/commit/86d2fc67f9945096bd86acb3935219ac599d5590
+- Build tested: https://github.com/Lexicon-Lexxie/ProjectLevo/commit/a5d5abc8a09988ad43953d19ba16713ef9a6ce52
 - Same task, same measures.
 
 | Measure | Tester 2 (before) | Leah (after) |

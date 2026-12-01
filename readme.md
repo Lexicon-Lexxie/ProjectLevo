@@ -68,7 +68,7 @@ Jump, Grab, QuickSave and QuickLoad can be changed in the settings panel. The wh
 - Stage 4 (Save): Done
 - Stage 5 (Settings): Done
 - Stage 6 (Accessibility): Done
-- Build and individual explanation: in progress
+- Build: Done, published as GitHub release v1.0.0 (Windows)
 
 ## Known issues
 - A prop trapped under the closing door can clip into the door.
