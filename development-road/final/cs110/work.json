@@ -136,7 +136,7 @@
         "done": false
       },
       "access": {
-        "result": "",
+        "result": "The main activity (pick up the cube, put it on the plate, walk through the open door) can be done with the keyboard only: WASD move, arrow keys look, Space jump, E pick up/drop, Q throw. The mouse still works. An on-screen HUD shows a crosshair, hints for what you can do right now (\"Press E to pick up\", \"Press E to drop, Q to throw\", \"Too heavy to lift\") and short messages (\"Picked up\", \"PressurePlate pressed\"). All HUD text sits on a dark panel; automated tests measure the contrast at 7:1 or better (AAA) over any background, about 15:1 in the worst case. A controls line is shown from the start until the player picks something up, and its key names follow the settings. The field of view is set by a component (default 80, limited to 50 to 110) that also switches off HDRP's Physical Camera mode. Details: Docs/ACCESSIBILITY.md.",
         "test": "",
         "link": "",
         "done": false
