@@ -2,6 +2,8 @@
 
 Solo project by Lexxie Ayala, CS110 Final Road. Plan made on 2026-11-17 and followed to 2026-12-01.
 
+> The plan, huddle, tasks and daily reports exactly as I wrote them on the course site are in [SITE_RECORD.md](SITE_RECORD.md).
+
 ## Goal
 A working scene where the player can walk in first person, pick up and throw a physics prop, press a button to open a door, and save and reload that puzzle state.
 

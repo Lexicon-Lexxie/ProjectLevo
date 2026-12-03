@@ -126,6 +126,7 @@ The test, expected and observed results for every property, as I recorded them o
 | [Docs/USER_TEST.md](Docs/USER_TEST.md) | the two-round user test and the improvement it led to |
 | [Docs/CONTROLS_HINT_CHANGE.md](Docs/CONTROLS_HINT_CHANGE.md), [Docs/FOV_CHANGE.md](Docs/FOV_CHANGE.md) | the two changes made after user testing |
 | [Docs/EVIDENCE.md](Docs/EVIDENCE.md) | test, expected and observed results for each property |
+| [Docs/SITE_RECORD.md](Docs/SITE_RECORD.md) | my plan, huddle, tasks and daily reports exactly as I wrote them on the course site |
 
 ## Project plan and timeline
 I planned the work as six stages in dependency order: core player and puzzle, modular architecture, tests, save, settings, accessibility. Tests need a modular design, and settings need the save system. Each stage got its own tests before the next one started. Full plan, task list and daily log: [Docs/PROJECT_PLAN.md](Docs/PROJECT_PLAN.md).
