@@ -44,49 +44,49 @@ I chose a first-person, physics-puzzle exploration game in Unity (C#) inspired b
 - **Due:** 2026-11-24
 - **Done:** yes
 - **Description:** In Unity, the player moves in first person (acceleration, friction, air control, jump), can pick up, carry and throw a physics prop, and a button opens a door. The room can be solved from start to finish with 0 console errors.
-- **Result:** No new work today. Movement, grab/throw and the plate-door puzzle were already working and tested.
+- **Result (2026-12-03):** No new work today. Already working and tested.
 
 ### Test: expected behavior
 - **Due:** 2026-11-25
 - **Done:** yes
 - **Description:** I play the room start to finish and record the result. The movement, prop pickup and button-door puzzle behave as described, with a screenshot of the Console showing 0 errors. Any failure is fixed and retested, and the evidence is saved in the repo.
-- **Result:** Added 10 tests for the field-of-view component, and the stage now has 48 new tests (contrast, HUD text, keyboard access, FOV, controls line). All pass in the Test Runner.
+- **Result (2026-12-03):** No new tests today. Checked the test counts against the repo (113 EditMode, 64 PlayMode) and corrected the docs.
 
 ### Deliver: source + evidence
 - **Due:** 2026-12-10
 - **Done:** yes
 - **Description:** The ProjectLevo repo is pushed to GitHub and contains the Unity source, a README with run instructions and an evidence map, test screenshots, credits for any outside assets, and my individual explanation. The project opens and runs from a fresh clone.
-- **Result:** Pushed the FOV component, updated the README (run guide, evidence map), added the user-test docs and screenshots, and published a Windows build as GitHub release v1.0.0.
+- **Result (2026-12-03):** Documentation filled in: README with run guide, evidence map, individual explanation and AI credits; plan, evidence and site-record files added.
 
 ### Modular architecture
 - **Due:** 2026-11-27
 - **Done:** yes
 - **Description:** Code is split into PlayerController, PhysicsInteraction, PuzzleSystem, SaveSystem, SettingsManager and UIManager. Class diagram is saved in the repo. I change one system without rewriting the others.
-- **Result:** No new work today. The FOV component was added without editing other classes.
+- **Result (2026-12-03):** Architecture doc updated with the Save, Settings and Accessibility modules, the full dependency rules and both commits. No code changed.
 
 ### Automated tests
 - **Due:** 2026-12-01
 - **Done:** yes
 - **Description:** Unity Test Framework tests (EditMode and PlayMode) cover normal, boundary and failure cases and all pass. A planted defect is caught by the suite and shown as evidence.
-- **Result:** Added 10 FOV tests and updated the regression claim. All green.
+- **Result (2026-12-03):** Testing doc updated with per-file counts, the planted defect I observed (4 friction tests failed) and the test bug I fixed. No code changed.
 
 ### Save and restore
 - **Due:** 2026-12-03
 - **Done:** yes
 - **Description:** Level and puzzle state saves to JSON. After closing and reopening, state is restored correctly, and an invalid or corrupt save file is handled without crashing.
-- **Result:** No new work today. Already tested and claimed.
+- **Result (2026-12-03):** Save doc updated with what I tested and observed. No code changed.
 
 ### Persistent settings
 - **Due:** 2026-12-05
 - **Done:** yes
 - **Description:** Sensitivity, volume and keybinds can be changed, are validated, saved to settings.json and restored after reopening.
-- **Result:** Small change today: Q and the arrow keys can no longer be assigned, with 2 new test cases; all settings tests pass.
+- **Result (2026-12-03):** Settings doc updated with what I tested and observed. No code changed.
 
 ### Accessible controls
 - **Due:** 2026-12-08
 - **Done:** yes
 - **Description:** The menus work with the keyboard only, keys can be rebound, and subtitles and a high-contrast option exist. I test with the keyboard only and fix one issue I find.
-- **Result:** Ran two user tests (3:00 with 3 hints, then 1:30 with 1 hint after adding the controls line). Added the FOV component. Claim filled in. Still open: dark room lighting, on-screen goal, FOV slider.
+- **Result (2026-12-03):** Accessibility doc updated: scope, observed results, open problems. No code changed.
 
 ## Daily reports (as written)
 
@@ -141,11 +141,22 @@ I chose a first-person, physics-puzzle exploration game in Unity (C#) inspired b
 | Persistent settings | yes | Small change today: Q and the arrow keys can no longer be assigned, with 2 new test cases; all settings tests pass. |
 | Accessible controls | yes | Ran two user tests (3:00 with 3 hints, then 1:30 with 1 hint after adding the controls line). Added the FOV component. Claim filled in. Still open: dark room lighting, on-screen goal, FOV slider. |
 
-### 2026-12-01 (current draft)
-- **Worked on:** I ran two user tests of the accessibility stage and used the first one to add an on-screen controls line (the second tester finished in 1:30 instead of 3:00, with fewer hints). I added a camera field-of-view component with tests, finished the claim text for the accessibility, modular, test, save and settings properties, updated the README with a run guide and evidence map, and published a Windows build as a GitHub release (v1.0.0).
-- **Next:** Check the build and a clean clone once more, write my individual explanation, and fix the problems the testers found (dark room lighting, stating the goal on screen, a field-of-view slider).
-- **Blocker:** None right now.
-- **Evidence:** github.com/Lexicon-Lexxie/ProjectLevo (release v1.0.0; Docs/USER_TEST.md, Docs/ACCESSIBILITY.md)
+### 2026-12-03
+- **Worked on:** I filled in the project documentation from the evidence I recorded on the course site. I wrote a project plan (goal, build order, tasks, risks, plan versus what happened, daily log) and an evidence file with the test, expected and observed results for each property. I updated the architecture, testing, save, settings and accessibility docs with the current modules, test counts, and what I observed. I rewrote the README with a run guide, an evidence map linked to commits, an individual explanation, and credits for Gemini and Claude. I also added a copy of my site plan, huddle, tasks and daily reports to the repo. While checking the docs against the code, I found that some test counts were off by one. I corrected them in the docs and wrote down that the Test Runner's total is the one to quote.
+- **Next:** Push the documentation, then re-pin the release to the new commit and create a new FINAL code. Compare the test counts in the site claims with the Test Runner and fix any differences. Read my individual explanation and make sure every line is in my own words. After that, work on the small fixes from user testing: room lighting, a "Goal" line on screen, and a field-of-view slider.
+- **Blocker:** None right now. One thing to settle: the release is pinned to an earlier commit, so I need to re-release after pushing so the docs are included.
+- **Evidence:** github.com/Lexicon-Lexxie/ProjectLevo: readme.md, Docs/PROJECT_PLAN.md, Docs/EVIDENCE.md, Docs/SITE_RECORD.md, Docs/ARCHITECTURE.md, Docs/TESTING.md, Docs/SAVE.md, Docs/SETTINGS.md, Docs/ACCESSIBILITY.md.
+
+| Task | Done | Result that day |
+|---|---|---|
+| Build: core interaction | yes | No new work today. Already working and tested. |
+| Test: expected behavior | yes | No new tests today. Checked the test counts against the repo (113 EditMode, 64 PlayMode) and corrected the docs. |
+| Deliver: source + evidence | yes | Documentation filled in: README with run guide, evidence map, individual explanation and AI credits; plan, evidence and site-record files added. |
+| Modular architecture | yes | Architecture doc updated with the Save, Settings and Accessibility modules, the full dependency rules and both commits. No code changed. |
+| Automated tests | yes | Testing doc updated with per-file counts, the planted defect I observed (4 friction tests failed) and the test bug I fixed. No code changed. |
+| Save and restore | yes | Save doc updated with what I tested and observed. No code changed. |
+| Persistent settings | yes | Settings doc updated with what I tested and observed. No code changed. |
+| Accessible controls | yes | Accessibility doc updated: scope, observed results, open problems. No code changed. |
 
 ## Whiteboard
 
