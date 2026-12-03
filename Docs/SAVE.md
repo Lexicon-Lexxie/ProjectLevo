@@ -1,4 +1,4 @@
-# Levo save and restore (Stage 4)
+# Levo save and restore (R02)
 
 Press **F5** to save and **F9** to load while playing. The result is shown at the top-left of the screen for a few seconds.
 
@@ -53,12 +53,24 @@ Entries for objects that no longer exist are ignored. Writing is atomic (tempora
 4. On `Door`: add `SaveableDoor` (Save Id `door_01`).
 
 ## Tests
-- EditMode: `SaveSerializerTests` (12), `SaveFileStoreTests` (7), `StateJsonTests` (6).
-- PlayMode: `SaveSystemTests` (9), including a simulated close-and-reopen and several bad files.
+- EditMode: `SaveSerializerTests` (13), `SaveFileStoreTests` (7), `StateJsonTests` (6) = 26.
+- PlayMode: `SaveSystemTests` (10), including a simulated close-and-reopen and several bad files.
 Run: Window > General > Test Runner > Run All.
 
-## Manual evidence (do these once and take screenshots)
-1. **Close and reopen:** Play, move the cube onto the plate (door opens), walk to a corner, press **F5**. Stop Play. Press Play again, press **F9**. You should be back in the corner, the cube on the plate, the door open. Screenshot as `Docs/stage4_restore.png`.
-2. **The file:** open `levo_save.json` in a text editor. Screenshot as `Docs/stage4_save_file.png`.
-3. **Invalid file:** close the game, change one number in the file (or delete half of it), press Play and **F9**. Expect "Load failed: ... Nothing was changed." and no jump. Screenshot as `Docs/stage4_invalid_file.png`.
+## What I tested and what I observed
+| Test (input → expected) | Observed |
+|---|---|
+| **Normal:** save, move everything, load → player, prop and door return to the saved state | Passes, in the automated tests and by hand |
+| **Close and reopen:** put the cube on the plate, walk to a corner, press F5, stop Play, press Play again, press F9 → same corner, cube position and open door restored | My position was reset to where I last saved, as well as the cube, the door and the light. A PlayMode test also destroys every object and the `SaveSystem`, rebuilds them and loads from the file. Screenshot `stage4_restore.png` |
+| **Boundary:** no save file → "No save file yet" and nothing changes; saving twice keeps only the latest; entries for objects that no longer exist are ignored | Passes |
+| **Failure:** garbage file, truncated file, one bad entry (a prop at 1e30 m), a file from another scene, duplicate Save Ids → refused with a message, nothing restored (not even the valid player entry) | Passes |
+| **By hand:** I changed a number in the file and pressed F9 | A notice at the top of the screen explained what went wrong and said "Nothing was changed". Screenshot `stage4_invalid_file.png` |
+| **The file:** open `levo_save.json` | Readable JSON with the version, scene, checksum and one entry per saveable object. Screenshot `stage4_save_file.png` |
+
+Commit: [2340435](https://github.com/Lexicon-Lexxie/ProjectLevo/commit/23404354dd85eee4524245ea317762617dd2651c).
+
+## How to repeat the manual checks
+1. **Close and reopen:** Play, move the cube onto the plate (door opens), walk to a corner, press **F5**. Stop Play. Press Play again, press **F9**. You should be back in the corner, the cube on the plate, the door open.
+2. **The file:** open `levo_save.json` in a text editor.
+3. **Invalid file:** close the game, change one number in the file (or delete half of it), press Play and **F9**. Expect "Load failed: ... Nothing was changed." and no jump.
 4. **No file:** delete the file, press **F9**: "No save file yet."

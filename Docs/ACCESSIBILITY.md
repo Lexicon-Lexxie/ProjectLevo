@@ -27,6 +27,7 @@ Levo can be played to the end of its main activity (pick up the cube, press the 
 ## Clear feedback (`AccessibilityHud`)
 - **Hint** at the bottom of the screen for what you can do right now: "Press E to pick up", "Press E to drop, Q to throw", "Too heavy to lift (limit 10 kg)". The key names follow the current key bindings.
 - **Message** for what just happened: "Picked up", "Released", "PressurePlate pressed / released".
+- **Controls line** at the top of the screen from the start ("WASD move / Arrow keys look / Space jump / E pick up / drop / Q throw / Tab settings"), kept until the player has picked something up once. The key names follow the current key bindings. Added after the first user test.
 - Text size is adjustable with **Text Scale** (0.75 to 3, default 1.25) on the `AccessibilityHud` component.
 - The wording is decided by `HudText` (pure logic, unit tested).
 
@@ -45,19 +46,32 @@ Accessibility depends on Core, Interaction and Puzzle. Nothing depends on Access
 On **Player** add `AccessibilityHud` (next to `PhysicsGrabber`). Leave Camera Transform empty (it uses the main camera) or drag the camera in.
 
 ## Tests
-- EditMode: `ContrastMathTests` (9), `HudTextTests` (15), plus 2 new cases in `SettingsRulesTests`.
-- PlayMode: `KeyboardAccessTests` (9): throw key, a puzzle plate pressed with grab/drop only, keyboard bindings on the real input reader, and the HUD hints and messages.
-Run: Window > General > Test Runner > Run All. All earlier tests must still pass.
+- EditMode: `ContrastMathTests` (9), `HudTextTests` (17), `FovMathTests` (6), plus 2 new cases in `SettingsRulesTests`.
+- PlayMode: `KeyboardAccessTests` (10): throw key, a puzzle plate pressed with grab/drop only, keyboard bindings on the real input reader, the HUD hints and messages and the controls line; `CameraFieldOfViewTests` (4).
+- **48 new tests for this stage** (contrast 9, HUD text 17, keyboard access 10, field of view 10, settings cases 2). All pass. Run: Window > General > Test Runner > Run All. All earlier tests must still pass.
 
-## User test and improvement
-See `Docs/USER_TEST.md`. The improvement comes from watching another person play, so it is recorded there with before and after results.
+## What I tested and what I observed
+| Test (input → expected) | Observed |
+|---|---|
+| **Keyboard only:** complete the puzzle with no mouse → door opens, player walks through | Yes. Screenshot `stage6_keyboard_only.png` |
+| **Automated:** the real input reader has a keyboard binding for Move, Look, Jump, Grab and Throw, and a plate is pressed using only grab/drop actions | Pass |
+| **Contrast:** HUD text on its panel over every scene brightness from black to white → 7:1 or better; a bad colour (light grey on white) must fail the check | Pass (`ContrastMathTests`). Screenshot `stage6_contrast_tests.png` |
+| **Feedback:** look at a light prop, pick it up, look at a 50 kg prop → "Press E to pick up", "Press E to drop, Q to throw", "Too heavy to lift (limit 10 kg)" | Pass (`KeyboardAccessTests`). Screenshot `stage6_hud.png` |
+| **User test, round 1** (Tester 2, before the controls line): task "open the door", no controls shown | Finished in about 3:00 with 3 hints. He guessed F, G, H and U for interact and did not find arrow-key look. Readability 1/5 (room too dark), clarity 0/5 |
+| **Improvement:** a controls line on screen from the start, kept until the first pick-up, key names follow the settings | See [CONTROLS_HINT_CHANGE.md](CONTROLS_HINT_CHANGE.md) |
+| **User test, round 2** (Leah, a different person, after the change): same task | Finished in 1:30 with 1 hint (which object was the door). She found the controls from the on-screen line. Readability 4/5, clarity 3/5 |
 
-## Manual evidence
-1. **Keyboard only:** with the mouse untouched (put it aside), play from the start: look with the arrows, pick up the cube with E, drop it on the plate, walk through the open door. Screenshot or short recording `Docs/stage6_keyboard_only.png`.
-2. **HUD:** screenshot the hint and message on screen, `Docs/stage6_hud.png` (one on a bright wall, one in a dark corner if you can).
-3. **Contrast tests:** `Docs/stage6_contrast_tests.png` (Test Runner, ContrastMathTests green).
-4. **User test:** see USER_TEST.md.
+Different people in an informal setting, so this shows an improvement, not proof. Full write-up: [USER_TEST.md](USER_TEST.md).
+
+## Field of view
+An earlier tester gave 3/5 for readability because of the field of view. `CameraFieldOfView` now sets it (default 80, limited to 50-110, and it turns off HDRP's Physical Camera mode, which ignores the Inspector value). See [FOV_CHANGE.md](FOV_CHANGE.md). After that, Leah found the wide view looked stretched, so a field-of-view slider in Settings is the next step.
+
+## Scope: what this property does and does not include
+Included: keyboard-only play of the whole puzzle, arrow-key look, a throw key, an on-screen crosshair, hints, messages and a controls line, text size you can adjust, contrast measured with tests, rebindable keys (Settings) and a user-tested improvement.
+Not included: subtitles (the game has no spoken dialogue) and a separate high-contrast mode (the HUD is already white on a dark panel at 7:1 or better). The settings panel (Tab) is driven by the mouse; keyboard-only play does not need it.
+
+## Problems still open (from the user test)
+Dark room lighting, the goal is not stated on screen, a field-of-view slider, stepping up onto small edges, and F5 / F9 missing from the controls line. They are listed in [USER_TEST.md](USER_TEST.md) and the README.
 
 ## Known limits
-- The settings panel (Tab) is driven by the mouse; keyboard-only play does not need it.
 - Esc frees the mouse and only a mouse click captures it again, so a keyboard-only player should not press Esc.

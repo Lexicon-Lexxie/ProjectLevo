@@ -47,14 +47,24 @@ On start the game reads the file. If it is missing, empty, not JSON, truncated, 
 2. Press Play, press **Tab**.
 
 ## Tests
-- EditMode: `SettingsRulesTests` (30 cases incl. 8 reserved/malformed keys), `SettingsSerializerTests` (11).
+- EditMode: `SettingsRulesTests` (30 cases incl. 8 reserved/malformed keys; Q is refused since Stage 6), `SettingsSerializerTests` (11) = 41.
 - PlayMode: `SettingsManagerTests` (11), including a simulated close-and-reopen and a garbage file.
 Run: Window > General > Test Runner > Run All. Expect all earlier tests to still pass.
 
-## Manual evidence
-1. **Change and persist:** Play, Tab, drag sensitivity to about 0.50, volume to about 40%, change Jump to Left Shift with the arrows, press **Save**. Stop Play, press Play again: Tab shows the same values and Left Shift jumps. Screenshots `Docs/stage5_panel.png` (before closing) and `Docs/stage5_restored.png` (after reopening).
-2. **The file:** open `levo_settings.json`. Screenshot `Docs/stage5_file.png`.
-3. **Invalid file:** stop Play, change `"sensitivity"` to `50` (or delete half the file), press Play. Expect the defaults, a warning in the Console and no crash. Screenshot `Docs/stage5_invalid_file.png`.
+## What I tested and what I observed
+| Test (input → expected) | Observed |
+|---|---|
+| **Normal:** set sensitivity 0.40, volume 65%, Jump = Left Shift, press Save, stop Play, press Play again → same values, and Left Shift jumps | The panel showed the same sensitivity, volume and Jump key after reopening, and Left Shift made the player jump. A PlayMode test also destroys and rebuilds everything and loads from the file. Screenshots `stage5_panel.png` and `stage5_restored.png` |
+| **Independent of progress:** settings persist without touching `levo_save.json` | Settings came back from `levo_settings.json`, a separate file from the progress save. Screenshot `stage5_file.png` |
+| **Boundary:** sensitivity 0.01 and 1, volume 0 and 1 accepted; 0.009, 1.01 and -0.01 refused | All pass in the automated tests |
+| **Failure:** set `"sensitivity"` to 50 in the file, press Play → defaults, a Console warning, no crash, file not overwritten | The game started with the default settings, the Console showed a warning that the settings file was invalid, and the file was left as I edited it. Screenshot `stage5_invalid_file.png`. Garbage text, a truncated file, an unknown action, W as a key and two actions on one key are also refused and the defaults used (automated tests) |
+
+Commit: [2b035ac](https://github.com/Lexicon-Lexxie/ProjectLevo/commit/2b035ac91c0432f18d2cfa3c7c4dc2ce1ff4b1f7). In Stage 6 Q was also made unassignable (2 new test cases), because it is now the throw key. The arrow keys (look) were never in the list of assignable keys.
+
+## How to repeat the manual checks
+1. **Change and persist:** Play, Tab, drag sensitivity to about 0.40, volume to about 65%, change Jump to Left Shift with the arrows, press **Save**. Stop Play, press Play again: Tab shows the same values and Left Shift jumps.
+2. **The file:** open `levo_settings.json`.
+3. **Invalid file:** stop Play, change `"sensitivity"` to `50` (or delete half the file), press Play. Expect the defaults, a warning in the Console and no crash.
 4. **Missing file:** delete the file, press Play: defaults, "No settings file yet."
 
 ## Known limit
