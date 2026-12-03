@@ -167,11 +167,11 @@
       }
     },
     "dailyDraft": {
-      "meeting": "CS110-2026-12-01",
-      "worked": "I ran two user tests of the accessibility stage and used the first one to add an on-screen controls line (the second tester finished in 1:30 instead of 3:00, with fewer hints). I added a camera field-of-view component with tests, finished the claim text for the accessibility, modular, test, save and settings properties, updated the README with a run guide and evidence map, and published a Windows build as a GitHub release (v1.0.0).",
-      "next": "Check the build and a clean clone once more, write my individual explanation, and fix the problems the testers found (dark room lighting, stating the goal on screen, a field-of-view slider).",
-      "blocker": "None right now.",
-      "evidence": "github.com/Lexicon-Lexxie/ProjectLevo (release v1.0.0; Docs/USER_TEST.md, Docs/ACCESSIBILITY.md)"
+      "meeting": "CS110-2026-12-03",
+      "worked": "I filled in the project documentation from the evidence I recorded on the course site. I wrote a project plan (goal, build order, tasks, risks, plan versus what happened, daily log) and an evidence file with the test, expected and observed results for each property. I updated the architecture, testing, save, settings and accessibility docs with the current modules, test counts, and what I observed. I rewrote the README with a run guide, an evidence map linked to commits, an individual explanation, and credits for Gemini and Claude. I also added a copy of my site plan, huddle, tasks and daily reports to the repo. While checking the docs against the code, I found that some test counts were off by one. I corrected them in the docs and wrote down that the Test Runner's total is the one to quote.",
+      "next": "Push the documentation, then re-pin the release to the new commit and create a new FINAL code. Compare the test counts in the site claims with the Test Runner and fix any differences. Read my individual explanation and make sure every line is in my own words. After that, work on the small fixes from user testing: room lighting, a \"Goal\" line on screen, and a field-of-view slider.",
+      "blocker": "",
+      "evidence": ""
     },
     "requirements": [
       {
